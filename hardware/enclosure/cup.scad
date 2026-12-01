@@ -29,10 +29,15 @@ pcb_width         = 42;
 pcb_height        = 28;
 pcb_standoff      = 4.0;
 
-// battery: a 1S pouch. 2500 mAh is roughly 72 x 48 x 9 mm.
-battery_w         = 60;
-battery_h         = 40;
-battery_t         = 9;
+// Battery: a 1S pouch. Sizes at ~0.35 Wh/cm3, rounded:
+//   1000 mAh  ~ 40 x 30 x 8 mm   ~18 g
+//   1500 mAh  ~ 52 x 36 x 8 mm   ~26 g
+//   2500 mAh  ~ 68 x 44 x 9 mm   ~42 g
+// The B2 carries 500 mAh at 184 g total, so a 1500 mAh cell plus a lighter
+// board stays inside that weight budget.
+battery_w         = 52;
+battery_h         = 36;
+battery_t         = 8;
 
 // ---- derived ---------------------------------------------------------------
 eps = 0.01;
@@ -48,7 +53,8 @@ echo(str("cavity:      ", cavity_ml, " ml"));
 echo(str("battery:     ", battery_ml, " ml"));
 echo(str("pcb:         ", pcb_ml, " ml"));
 echo(str("ribs:        ", rib_ml, " ml"));
-echo(str("free air:    ", free_ml, " ml  <- this is the acoustic volume"));
+echo(str("free air:    ", free_ml, " ml  <- acoustic volume"));
+echo(str("battery mAh: ~", battery_ml * 40, " (at ~0.35 Wh/cm3, 3.7 V)"));
 echo(str("outer dia:   ", outer_diameter, " mm"));
 
 module rounded_cylinder(d, h, r) {
