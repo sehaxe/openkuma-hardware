@@ -54,7 +54,7 @@ echo(str("battery:     ", battery_ml, " ml"));
 echo(str("pcb:         ", pcb_ml, " ml"));
 echo(str("ribs:        ", rib_ml, " ml"));
 echo(str("free air:    ", free_ml, " ml  <- acoustic volume"));
-echo(str("battery mAh: ~", battery_ml * 40, " (at ~0.35 Wh/cm3, 3.7 V)"));
+echo(str("battery mAh: ~", battery_ml * 94.6, " (at ~0.35 Wh/cm3, 3.7 V)"));
 echo(str("outer dia:   ", outer_diameter, " mm"));
 
 module rounded_cylinder(d, h, r) {
