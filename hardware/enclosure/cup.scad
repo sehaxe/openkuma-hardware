@@ -30,8 +30,8 @@ pcb_height        = 28;
 pcb_standoff      = 4.0;
 
 // battery: a 1S pouch. 2500 mAh is roughly 72 x 48 x 9 mm.
-battery_w         = 72;
-battery_h         = 48;
+battery_w         = 60;
+battery_h         = 40;
 battery_t         = 9;
 
 // ---- derived ---------------------------------------------------------------
@@ -83,9 +83,14 @@ module shell() {
         // pad flange seat
         translate([0, 0, -eps])
             cylinder(d = cavity_diameter + 2 * flange - 2 * wall, h = 1.2);
-        // battery pocket, sunk into the back wall so the cell sits flush
+        // battery pocket: sunk into the back wall, kept inside the cavity so it
+        // cannot break through the shell
         translate([0, 0, baffle_thickness - eps])
-            cube([battery_w, battery_h, battery_t], center = false);
+            intersection() {
+                cube([battery_w, battery_h, battery_t], center = false);
+                translate([0, 0, -1])
+                    cylinder(d = cavity_diameter - 2 * wall, h = battery_t + 2, $fn = 96);
+            }
     }
     // PCB standoffs on the battery face
     for (x = [-pcb_width / 2 + 4, pcb_width / 2 - 4])
